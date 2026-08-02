@@ -8,6 +8,7 @@ import { Comparison } from "@/components/site/comparison";
 import { Thesis } from "@/components/site/thesis";
 import { Confessions } from "@/components/site/confessions";
 import { FAQ } from "@/components/site/faq";
+import { EarlyAccess } from "@/components/site/early-access";
 
 export default function Home() {
   return (
@@ -22,6 +23,7 @@ export default function Home() {
         <Thesis />
         <Confessions />
         <FAQ />
+        <EarlyAccess />
       </main>
     </MotionProvider>
   );
