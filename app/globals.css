@@ -170,6 +170,37 @@ body {
   }
 }
 
+/* Radix accordion — height driven by the primitive's measured content var */
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+.animate-accordion-down {
+  animation: accordion-down 0.32s var(--ease-out-quint);
+}
+
+.animate-accordion-up {
+  animation: accordion-up 0.26s var(--ease-out-quint);
+}
+
 .animate-scan {
   animation: scan 7s var(--ease-out-quint) infinite;
 }
