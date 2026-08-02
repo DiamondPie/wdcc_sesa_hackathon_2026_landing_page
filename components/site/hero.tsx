@@ -49,7 +49,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="grain relative overflow-hidden pt-32 pb-20 sm:pt-40 lg:pb-28"
+      className="grain relative overflow-hidden pt-28 pb-20 sm:pt-32 lg:pb-28"
     >
       {/* Room light bleeding in behind the type */}
       <div
@@ -73,7 +73,7 @@ export function Hero() {
         <motion.div initial="hidden" animate="visible" variants={lineVariants}>
           <motion.div
             variants={fadeVariants}
-            className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-3"
+            className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-3"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-phosphor/30 bg-phosphor/[0.07] px-3.5 py-1.5">
               <span className="size-1.5 rounded-full bg-phosphor" />
@@ -87,7 +87,7 @@ export function Hero() {
           </motion.div>
 
           {/* H1 — the one on the page */}
-          <h1 className="font-display text-hero max-w-[15ch]">
+          <h1 className="font-display text-hero max-w-[20ch]">
             <MaskWord>Your</MaskWord> <MaskWord>world</MaskWord>{" "}
             <MaskWord>becomes</MaskWord>
             <br />
@@ -96,7 +96,7 @@ export function Hero() {
             <MaskWord className="italic text-signal">palace.</MaskWord>
           </h1>
 
-          <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
+          <div className="mt-12 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
               <motion.p
                 variants={fadeVariants}
