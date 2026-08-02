@@ -31,7 +31,9 @@ function MaskWord({
   className?: string;
 }) {
   return (
-    <span className="inline-block overflow-hidden pb-[0.14em] -mb-[0.14em] align-bottom">
+    // The clip window has to clear the display face's 0.25em descender, or the
+    // italic tails stay cut off once the rise settles.
+    <span className="inline-block overflow-hidden pb-[0.22em] -mb-[0.22em] align-bottom">
       <motion.span className={`inline-block ${className ?? ""}`} variants={wordVariants}>
         {children}
       </motion.span>

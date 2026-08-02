@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,11 +14,17 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-// Display face: high-contrast classical serif, the memory-palace lineage.
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+/*
+ * Display face: an engraved, slightly wonky old-advertising serif — the
+ * memory-palace lineage read through a scientific-instrument catalogue.
+ * Variable on purpose: `opsz` keeps the stems from thinning out at the small
+ * display sizes (logo, footer, accordion) that a single-weight Didone loses
+ * on a near-black field, and `wght` gives hierarchy without a size jump.
+ */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: "400",
+  axes: ["WONK", "opsz"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -76,7 +82,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ink text-bone">
         {children}
