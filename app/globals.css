@@ -1,26 +1,208 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * Memloc — design system
+ * Direction: "Spatial Instrument x Memory Palace".
+ * Dark ink field + perspective room grid, high-contrast classical serif for
+ * display (ars memoriae), monospace for HUD annotation (the AR instrument),
+ * signal amber for anchors and CTAs. Dark-only by intent: the page is a
+ * viewport into a room, not a document.
+ */
+
+@theme {
+  /* Surface — near-black with a cool cast so amber reads as warm/physical */
+  --color-ink: #08090b;
+  --color-ink-2: #0d0f13;
+  --color-ink-3: #14171c;
+  --color-graphite: #232830;
+  --color-graphite-2: #343b45;
+
+  /* Bone — the one light section, warm paper against the cold feed */
+  --color-bone: #ede7dc;
+  --color-bone-2: #d8d1c4;
+  --color-bone-dim: #8e897f;
+
+  /* Accents */
+  --color-signal: #ff5e1f;
+  --color-signal-soft: #ff8a57;
+  --color-signal-dim: #7a2c0e;
+  --color-phosphor: #6fe0a8;
+
+  /* Fluid display scale — dramatic jumps, not subtle steps */
+  --text-hero: clamp(2.75rem, 8.5vw, 7.25rem);
+  --text-display: clamp(2.25rem, 5.4vw, 4.5rem);
+  --text-title: clamp(1.6rem, 3.1vw, 2.5rem);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --font-display: var(--font-instrument-serif);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Anchored sections should not land under the sticky header */
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: #fff;
+}
+
+/* Keyboard focus that matches the instrument language */
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---- Texture -------------------------------------------------------- */
+
+/* Film grain. Inline SVG turbulence so the page ships zero image assets. */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The room floor: a receding grid, used behind the hero and final CTA. */
+.floor-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hairline used to separate sections without a hard rule */
+.hairline {
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(255 255 255 / 0.14) 18%,
+    rgb(255 255 255 / 0.14) 82%,
+    transparent
+  );
+}
+
+/* ---- Type ----------------------------------------------------------- */
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+/* HUD annotation: small, spaced, uppercase mono */
+.hud {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---- Motion --------------------------------------------------------- */
+
+@keyframes scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1300%);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scan {
+  animation: scan 7s var(--ease-out-quint) infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.6s var(--ease-out-quint) infinite;
+}
+
+.animate-blink {
+  animation: blink 2.2s steps(1, end) infinite;
+}
+
+.animate-marquee {
+  animation: marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-scan,
+  .animate-pulse-ring,
+  .animate-blink,
+  .animate-marquee {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
