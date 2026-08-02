@@ -145,7 +145,7 @@ function FeedMock() {
                 <span className="size-6 rounded-full bg-white/10" />
                 <span className="h-2 w-20 rounded-full bg-white/10" />
               </div>
-              <p className="mt-3 text-sm leading-snug text-bone-dim/70">
+              <p className="mt-3 text-sm leading-snug text-bone-dim/85">
                 {item}
               </p>
               <div className="mt-3 h-20 rounded bg-white/[0.045]" />

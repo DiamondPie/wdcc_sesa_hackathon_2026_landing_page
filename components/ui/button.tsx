@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * offset shadow instead of a soft glow, and a press that actually travels.
  */
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[transform,background-color,color,box-shadow,border-color] duration-200 ease-[var(--ease-out-quint)] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 select-none",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium transition-[transform,background-color,color,box-shadow,border-color] duration-200 ease-out-quint disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 select-none",
   {
     variants: {
       variant: {

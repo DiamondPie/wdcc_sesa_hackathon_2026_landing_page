@@ -64,7 +64,7 @@ export function Footer() {
                         href={link.href}
                         className="group inline-flex items-center gap-2 text-[0.9375rem] text-bone-dim transition-colors duration-200 hover:text-bone"
                       >
-                        <span className="h-px w-0 bg-signal transition-all duration-300 ease-[var(--ease-out-quint)] group-hover:w-3" />
+                        <span className="h-px w-0 bg-signal transition-all duration-300 ease-out-quint group-hover:w-3" />
                         {link.label}
                       </a>
                     </li>

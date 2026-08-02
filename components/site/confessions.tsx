@@ -88,7 +88,7 @@ export function Confessions() {
                     aria-pressed={isTicked}
                     onClick={() => toggle(index)}
                     className={cn(
-                      "group flex w-full gap-4 rounded-2xl border p-6 text-left transition-all duration-300 ease-[var(--ease-out-quint)]",
+                      "group flex w-full gap-4 rounded-2xl border p-6 text-left transition-all duration-300 ease-out-quint",
                       isTicked
                         ? "border-signal/60 bg-signal/[0.07]"
                         : "border-white/12 bg-white/[0.02] hover:-translate-y-0.5 hover:border-white/25",

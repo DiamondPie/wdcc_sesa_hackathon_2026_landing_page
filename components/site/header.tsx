@@ -87,13 +87,13 @@ export function Header() {
           >
             <span
               className={cn(
-                "absolute left-1/2 block h-px w-6 -translate-x-1/2 bg-bone transition-transform duration-300 ease-[var(--ease-out-quint)]",
+                "absolute left-1/2 block h-px w-6 -translate-x-1/2 bg-bone transition-transform duration-300 ease-out-quint",
                 menuOpen ? "top-1/2 rotate-45" : "top-[38%]",
               )}
             />
             <span
               className={cn(
-                "absolute left-1/2 block h-px w-6 -translate-x-1/2 bg-bone transition-transform duration-300 ease-[var(--ease-out-quint)]",
+                "absolute left-1/2 block h-px w-6 -translate-x-1/2 bg-bone transition-transform duration-300 ease-out-quint",
                 menuOpen ? "top-1/2 -rotate-45" : "top-[58%]",
               )}
             />

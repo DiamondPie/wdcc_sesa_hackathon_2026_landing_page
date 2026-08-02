@@ -65,7 +65,7 @@ function Bar({ spec, delay }: { spec: BarSpec; delay: number }) {
     <div>
       <div className="flex items-baseline justify-between gap-4">
         <span className="text-[0.9375rem] text-ink/70">{spec.label}</span>
-        <span className="hud text-ink/45">{spec.note}</span>
+        <span className="hud text-ink/60">{spec.note}</span>
       </div>
       <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-ink/10">
         <motion.div
@@ -101,7 +101,7 @@ function Panel({
       <p
         className={cn(
           "hud",
-          highlight ? "text-signal" : "text-ink/45",
+          highlight ? "text-signal" : "text-ink/60",
         )}
       >
         {caption}
@@ -123,7 +123,7 @@ export function Thesis() {
           <div className="flex items-center gap-4">
             <span className="hud text-signal">05</span>
             <span className="h-px w-10 bg-ink/25" aria-hidden />
-            <span className="hud text-ink/50">The thesis</span>
+            <span className="hud text-ink/60">The thesis</span>
           </div>
         </Reveal>
 
@@ -158,7 +158,7 @@ export function Thesis() {
               <Panel caption="Right now" bars={NOW} />
               <Panel caption="With Memloc" bars={WITH_MEMLOC} highlight />
             </div>
-            <figcaption className="mt-5 hud text-ink/45">
+            <figcaption className="mt-5 hud text-ink/60">
               Fig. 03 — a model of the trade, not measured data
             </figcaption>
           </figure>

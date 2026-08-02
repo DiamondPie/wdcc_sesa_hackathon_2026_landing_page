@@ -54,7 +54,7 @@ function AccordionTrigger({
           className="relative mt-1.5 size-5 shrink-0 text-current"
         >
           <span className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-current" />
-          <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current transition-transform duration-300 ease-[var(--ease-out-quint)] group-data-[state=open]/trigger:scale-y-0" />
+          <span className="absolute top-0 left-1/2 h-full w-px -translate-x-1/2 bg-current transition-transform duration-300 ease-out-quint group-data-[state=open]/trigger:scale-y-0" />
         </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

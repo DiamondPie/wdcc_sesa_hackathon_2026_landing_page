@@ -44,7 +44,7 @@ export function Logo({ className }: { className?: string }) {
         className,
       )}
     >
-      <LogoMark className="size-[26px] transition-transform duration-500 ease-[var(--ease-out-quint)] group-hover:rotate-[8deg]" />
+      <LogoMark className="size-[26px] transition-transform duration-500 ease-out-quint group-hover:rotate-[8deg]" />
       <span className="font-display text-2xl tracking-[-0.01em]">Memloc</span>
     </span>
   );

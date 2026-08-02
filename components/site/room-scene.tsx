@@ -212,7 +212,7 @@ function AnchorCard({ anchor }: { anchor: Anchor }) {
     >
       <div
         className={cn(
-          "rounded-md border bg-ink/70 p-3 backdrop-blur-sm transition-all duration-500 ease-[var(--ease-out-quint)]",
+          "rounded-md border bg-ink/70 p-3 backdrop-blur-sm transition-all duration-500 ease-out-quint",
           "group-hover/anchor:-translate-y-1 group-hover/anchor:border-signal",
           anchor.accent
             ? "border-signal/70 shadow-[0_0_28px_rgba(255,94,31,0.18)]"
