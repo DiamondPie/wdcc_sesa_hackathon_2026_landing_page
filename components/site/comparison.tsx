@@ -95,7 +95,10 @@ export function Comparison() {
 
         <Reveal delay={0.1}>
           <figure className="mt-16">
-            <div className="overflow-x-auto">
+            {/* `relative` matters: the sr-only cells are absolutely
+                positioned, and without a containing block here they resolve
+                against the section and push the page width out. */}
+            <div className="relative overflow-x-auto">
               <table className="w-full min-w-[640px] border-collapse text-left">
                 <caption className="sr-only">
                   How Memloc compares with app blockers, focus modes and
