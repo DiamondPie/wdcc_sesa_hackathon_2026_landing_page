@@ -3,6 +3,7 @@ import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
 import { TheTrap } from "@/components/site/the-trap";
 import { HowItWorks } from "@/components/site/how-it-works";
+import { Benefits } from "@/components/site/benefits";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
         <Hero />
         <TheTrap />
         <HowItWorks />
+        <Benefits />
       </main>
     </MotionProvider>
   );
