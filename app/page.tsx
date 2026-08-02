@@ -9,6 +9,7 @@ import { Thesis } from "@/components/site/thesis";
 import { Confessions } from "@/components/site/confessions";
 import { FAQ } from "@/components/site/faq";
 import { EarlyAccess } from "@/components/site/early-access";
+import { Footer } from "@/components/site/footer";
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <FAQ />
         <EarlyAccess />
       </main>
+      <Footer />
     </MotionProvider>
   );
 }
