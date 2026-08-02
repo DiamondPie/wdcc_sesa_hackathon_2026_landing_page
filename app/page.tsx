@@ -5,6 +5,7 @@ import { TheTrap } from "@/components/site/the-trap";
 import { HowItWorks } from "@/components/site/how-it-works";
 import { Benefits } from "@/components/site/benefits";
 import { Comparison } from "@/components/site/comparison";
+import { Thesis } from "@/components/site/thesis";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
         <HowItWorks />
         <Benefits />
         <Comparison />
+        <Thesis />
       </main>
     </MotionProvider>
   );
