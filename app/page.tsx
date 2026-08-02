@@ -4,6 +4,7 @@ import { Hero } from "@/components/site/hero";
 import { TheTrap } from "@/components/site/the-trap";
 import { HowItWorks } from "@/components/site/how-it-works";
 import { Benefits } from "@/components/site/benefits";
+import { Comparison } from "@/components/site/comparison";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
         <TheTrap />
         <HowItWorks />
         <Benefits />
+        <Comparison />
       </main>
     </MotionProvider>
   );
